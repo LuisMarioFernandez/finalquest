@@ -1,16 +1,15 @@
-import Header from
-'./components/Header.jsx';
-import UserInput from './components/UserInput.jsx';
-import Results from './components/Results.jsx';
+export default function Results({ input }) {
+  const results = calculateInvestmentResults({
+    initialInvestment: Number(input.initialInvestment),
+    annualInvestment: Number(input.annualInvestment),
+    expectedReturn: Number(input.expectedReturn),
+    duration: Number(input.duration),
+  });
 
-function App(){
   return (
-    <>
-    <Header />
-    <UserInput/>
-    <Results/>
-    </>
+    <p className="center">
+      Value after year 1: {formatter.format(results[0].valueEndOfYear)}
+    </p>
   );
 }
-
-export default App;
+<Results input={userInput} />
